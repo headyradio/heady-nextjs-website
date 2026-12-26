@@ -19,7 +19,8 @@ export interface NowPlayingData {
   lastUpdate: string;
 }
 
-const RADIOBOSS_API_URL = 'https://c22.radioboss.fm/api/info/364?key=FZPFZ5DNHQOP';
+// The station's now-playing feed. Set RADIOBOSS_URL to point at the playout engine's feed; the old address is the fallback.
+const RADIOBOSS_API_URL = process.env.RADIOBOSS_URL || 'https://c22.radioboss.fm/api/info/364?key=FZPFZ5DNHQOP';
 
 // Server-side data fetching - called at request time
 async function getNowPlaying(): Promise<NowPlayingData> {
